@@ -103,7 +103,7 @@
 
   // Theme
   function initTheme() {
-    const saved = localStorage.getItem('briefready_theme') || 'light';
+    const saved = localStorage.getItem('briefready_theme') || 'dark';
     applyTheme(saved);
   }
 
