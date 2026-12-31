@@ -21,10 +21,10 @@
         <span class="brand-tagline">See the gap before you build it</span>
       </a>
       <div class="header-actions">
-        <span class="header-status">
-          <span class="status-dot" aria-hidden="true"></span>
-          Local-only analysis
-        </span>
+        <button type="button" id="open-cloud-btn" class="btn btn-outline btn-sm" aria-label="Open Supabase Cloud Briefs and Settings">
+          <span class="status-dot" id="cloud-status-dot" style="background: var(--text-muted);" aria-hidden="true"></span>
+          <span id="cloud-status-label">Supabase</span>
+        </button>
         <button type="button" id="theme-toggle" class="btn btn-outline btn-sm" aria-label="Toggle color theme">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -65,11 +65,27 @@
         </div>
       </div>
 
-      <!-- Interactive Live Phrase Tester -->
-      <div class="hero-sandbox tilt-subtle" aria-label="Interactive phrase classification preview">
+      <!-- Always-On Interactive 3D Scene -->
+      <div class="hero-3d-wrap" aria-label="Interactive 3D architectural model showing Confirmed, Unclear, and Missing layers">
+        <div class="scene-3d-card">
+          <div class="scene-3d-bar">
+            <span class="scene-3d-title">Interactive 3D Scope Model</span>
+            <button type="button" id="scene-reset-btn" class="btn btn-ghost btn-xs">Reset view</button>
+          </div>
+          <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-label="Interactive 3D cube with Confirmed, Unclear, and Missing requirement planes. Drag to rotate."></canvas>
+          <div class="scene-3d-footer">
+            <span>Drag to orbit · reacts live to your analysis counts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Phrase Tester Strip -->
+    <div class="sandbox-strip-wrap">
+      <div class="hero-sandbox" aria-label="Interactive phrase classification preview">
         <div class="sandbox-header">
           <span class="sandbox-title">Try a phrase</span>
-          <span class="sandbox-hint">Click to see how BriefReady classifies it</span>
+          <span class="sandbox-hint">Click any sentence to run the live rule engine</span>
         </div>
         <div class="sandbox-chips" id="sandbox-chips">
           <button type="button" class="sandbox-chip active" data-phrase="modern">“Build a modern website quickly.”</button>
@@ -355,6 +371,7 @@
                   <p class="panel-hint">Uses only confirmed facts and accepted decisions. Unresolved items stay “To be confirmed.”</p>
                 </div>
                 <div class="btn-group">
+                  <button type="button" id="btn-save-cloud" class="btn btn-outline btn-xs">Save to Cloud</button>
                   <button type="button" id="btn-reset-brief" class="btn btn-ghost btn-xs">Reset</button>
                   <button type="button" id="btn-download-brief" class="btn btn-outline btn-xs">Download .md</button>
                   <button type="button" id="btn-copy-brief" class="btn btn-primary btn-xs">Copy Brief</button>
@@ -461,9 +478,58 @@
     </main>
   </div>
 
+  <!-- Supabase Cloud Backend Modal -->
+  <div id="cloud-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloud-modal-title">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div>
+          <h3 id="cloud-modal-title" class="panel-title">Supabase Cloud Backend</h3>
+          <p class="panel-hint">Save, load, and manage project briefs in your own Supabase PostgreSQL database.</p>
+        </div>
+        <button type="button" id="cloud-modal-close" class="btn btn-ghost btn-xs">Close</button>
+      </div>
+
+      <div class="filter-group" style="margin-bottom: 14px;">
+        <button type="button" class="filter-btn active" data-cloud-tab="briefs">Saved Briefs</button>
+        <button type="button" class="filter-btn" data-cloud-tab="settings">Connection</button>
+      </div>
+
+      <div id="cloud-tab-briefs">
+        <div class="panel-header" style="margin-bottom: 8px;">
+          <span class="panel-hint" id="cloud-briefs-status">Not connected to Supabase yet.</span>
+          <button type="button" id="cloud-refresh-btn" class="btn btn-outline btn-xs">Refresh</button>
+        </div>
+        <div id="cloud-briefs-list" class="req-stack"></div>
+      </div>
+
+      <div id="cloud-tab-settings" class="hidden">
+        <p class="panel-hint" style="margin-bottom: 10px;">
+          1. Create a free Supabase project.<br />
+          2. Run <code>supabase/schema.sql</code> in the SQL Editor.<br />
+          3. Paste your public <strong>Project URL</strong> and <strong>Anon Key</strong> below (stored locally in your browser; never commit secret/service_role keys).
+        </p>
+        <label for="sb-url-input" class="field-label">Supabase Project URL</label>
+        <input type="url" id="sb-url-input" class="text-input" placeholder="https://your-project-id.supabase.co" style="margin-bottom: 10px;" />
+
+        <label for="sb-key-input" class="field-label">Supabase Anon (Public) Key</label>
+        <input type="password" id="sb-key-input" class="text-input" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+
+        <div id="sb-feedback" class="meta-text" style="margin-top: 8px;"></div>
+
+        <div class="action-row" style="margin-top: 12px;">
+          <button type="button" id="sb-save-connect-btn" class="btn btn-primary btn-sm">Save &amp; Test Connection</button>
+          <button type="button" id="sb-disconnect-btn" class="btn btn-ghost btn-sm">Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
   <script src="js/rules.js"></script>
   <script src="js/analyzer.js"></script>
   <script src="js/interpretations.js"></script>
@@ -471,5 +537,7 @@
   <script src="js/brief.js"></script>
   <script src="js/app.js"></script>
   <script src="js/motion.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/cloud-ui.js"></script>
 </body>
 </html>
