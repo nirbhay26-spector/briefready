@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefReady — See the Gap Before You Build It</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button type="button" id="mobileMenuBtn" class="icon-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div class="brand-inline">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">BriefReady</span>
+      </div>
+      <button type="button" class="icon-btn theme-toggle-btn" aria-label="Toggle light or dark mode">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">B</div>
+          <div>
+            <div class="brand-title">BriefReady</div>
+            <div class="brand-tagline">See the gap before you build it</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" role="tablist" aria-label="Workspace views">
+          <button type="button" class="nav-item active" data-view="input" role="tab" aria-selected="true">
+            <span class="nav-label">New Analysis</span>
+          </button>
+          <button type="button" class="nav-item" data-view="requirements" role="tab" aria-selected="false">
+            <span class="nav-label">Requirements</span>
+            <span class="nav-badge" id="navBadgeReqs">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="builders" role="tab" aria-selected="false">
+            <span class="nav-label">Two-Builders View</span>
+            <span class="nav-badge" id="navBadgeBuilders">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="brief" role="tab" aria-selected="false">
+            <span class="nav-label">Project Brief</span>
+          </button>
+          <button type="button" class="nav-item" data-view="questions" role="tab" aria-selected="false">
+            <span class="nav-label">Client Questions</span>
+            <span class="nav-badge" id="navBadgeQuestions">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="reply" role="tab" aria-selected="false">
+            <span class="nav-label">Client Reply</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="themeToggleDesktop" class="btn btn-ghost btn-sm btn-full theme-toggle-btn">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Switch to Dark Mode</span>
+        </button>
+        <p class="privacy-note">
+          100% local in-browser analysis. No data leaves your device. Rule-based extraction assists human review.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+      <!-- Top Summary Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="viewTitle">New Analysis</h1>
+          <p class="page-subtitle" id="viewSubtitle">Paste a vague client request to uncover confirmed facts, ambiguities, and missing decisions.</p>
+        </div>
+        <div class="summary-pills" aria-label="Requirement summary counts">
+          <div class="summary-pill pill-confirmed">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-count" id="countConfirmed">0</span>
+            <span class="pill-text">Confirmed</span>
+          </div>
+          <div class="summary-pill pill-unclear">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-count" id="countUnclear">0</span>
+            <span class="pill-text">Unclear</span>
+          </div>
+          <div class="summary-pill pill-missing">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-count" id="countMissing">0</span>
+            <span class="pill-text">Missing</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Grid: Left = Original Request / Source Highlighter, Right = Active View -->
+      <div class="workspace-grid">
+        <!-- Persistent Original Request Panel -->
+        <section class="panel source-panel" aria-label="Original Client Request">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Original Client Request</h2>
+              <p class="panel-hint" id="sourceHint">Paste client email, chat message, or brief below.</p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="tryExampleBtn" class="btn btn-secondary btn-sm">Try Example</button>
+              <button type="button" id="clearBtn" class="btn btn-ghost btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <!-- Sample Quick Selector -->
+          <div class="sample-bar" aria-label="Example client requests">
+            <span class="sample-label">Examples:</span>
+            <div id="samplePills" class="sample-pills"></div>
+          </div>
+
+          <!-- Input Textarea -->
+          <div class="input-wrap">
+            <label for="requestInput" class="sr-only">Client project request</label>
+            <textarea
+              id="requestInput"
+              class="request-textarea"
+              rows="7"
+              placeholder="Paste a client's project request here...&#10;&#10;Example: Build a modern website for my clothing business quickly. Maybe add a blog if the budget allows."
+            ></textarea>
+            <div id="inputError" class="error-banner" role="alert" hidden></div>
+            <div class="input-actions">
+              <span class="char-count" id="charCount">0 characters</span>
+              <button type="button" id="analyzeBtn" class="btn btn-primary">Analyse Request</button>
+            </div>
+          </div>
+
+          <!-- Interactive Source Highlight Viewer -->
+          <div class="highlighter-box" id="highlighterBox" hidden>
+            <div class="highlighter-header">
+              <span class="highlighter-title">Source Quote Inspector</span>
+              <button type="button" id="clearHighlightBtn" class="btn btn-ghost btn-xs" hidden>Clear highlight</button>
+            </div>
+            <div id="highlightedSource" class="highlighted-source" tabindex="0" aria-label="Highlighted original request"></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Active View Panel -->
+        <section class="panel active-panel" id="activePanel" aria-live="polite">
+          <!-- View 1: New Analysis Overview -->
+          <div class="view-pane active" data-view-pane="input">
+            <div id="overviewEmpty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">◎</div>
+              <h3>Ready to inspect a client request</h3>
+              <p>Paste a client message on the left and click <strong>Analyse Request</strong>, or click <strong>Try Example</strong> to see BriefReady in action.</p>
+              <ul class="empty-list">
+                <li>Separates <strong>Confirmed</strong> facts from <strong>Unclear</strong> &amp; <strong>Missing</strong> gaps</li>
+                <li>Enforces <strong>No quote, no Confirmed</strong> with source highlighting</li>
+                <li>Generates <strong>Two-Builders</strong> scope comparisons &amp; client questions</li>
+              </ul>
+            </div>
+            <div id="overviewSummary" hidden>
+              <div class="panel-header">
+                <h2 class="panel-title">Analysis Snapshot</h2>
+              </div>
+              <div class="snapshot-grid" id="snapshotGrid"></div>
+              <div class="snapshot-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-goto="requirements">Inspect Requirements</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="builders">Open Two-Builders View</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="brief">Edit Project Brief</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="questions">View Client Questions</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2: Requirements Classification -->
+          <div class="view-pane" data-view-pane="requirements" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Classified Requirements</h2>
+                <p class="panel-hint">Click any Confirmed or Unclear item to highlight its exact source phrase.</p>
+              </div>
+              <div class="filter-tabs" role="group" aria-label="Filter requirements by status">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="confirmed">Confirmed</button>
+                <button type="button" class="filter-btn" data-filter="unclear">Unclear</button>
+                <button type="button" class="filter-btn" data-filter="missing">Missing</button>
+              </div>
+            </div>
+            <div id="requirementsList" class="cards-stack"></div>
+          </div>
+
+          <!-- View 3: Two-Builders View -->
+          <div class="view-pane" data-view-pane="builders" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Two-Builders View</h2>
+                <p class="panel-hint">Possibilities — not confirmed requirements. Selecting an option creates a proposed decision for review.</p>
+              </div>
+            </div>
+            <div id="proposedDecisionsBox" class="proposed-box" hidden></div>
+            <div id="buildersList" class="cards-stack"></div>
+          </div>
+
+          <!-- View 4: Editable Project Brief & Deliverables Checklist -->
+          <div class="view-pane" data-view-pane="brief" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Editable Project Brief</h2>
+                <p class="panel-hint">Built strictly from confirmed facts. Unresolved fields remain "To be confirmed."</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="resetBriefBtn" class="btn btn-ghost btn-sm">Reset</button>
+                <button type="button" id="copyBriefBtn" class="btn btn-primary btn-sm">Copy Brief</button>
+              </div>
+            </div>
+            <div id="briefSections" class="brief-sections"></div>
+
+            <hr class="section-divider" />
+
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Deliverables Checklist</h2>
+                <p class="panel-hint">Confirmed deliverables are kept separate from proposed or unresolved items.</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="copyChecklistBtn" class="btn btn-secondary btn-sm">Copy Checklist</button>
+              </div>
+            </div>
+            <div id="checklistContainer"></div>
+          </div>
+
+          <!-- View 5: Prioritised Client Questions -->
+          <div class="view-pane" data-view-pane="questions" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Prioritised Client Questions</h2>
+                <p class="panel-hint">Ranked by impact on scope, effort, and timeline. Already answered items are excluded.</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="copyAllQuestionsBtn" class="btn btn-primary btn-sm">Copy All Questions</button>
+              </div>
+            </div>
+            <div id="questionsList" class="cards-stack"></div>
+          </div>
+
+          <!-- View 6: Client Reply Analyser -->
+          <div class="view-pane" data-view-pane="reply" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Client Reply Analyser</h2>
+                <p class="panel-hint">Paste a follow-up reply from your client. Suggested updates require your approval before changing the brief.</p>
+              </div>
+            </div>
+            <div class="reply-input-wrap">
+              <label for="replyInput" class="sr-only">Client follow-up reply</label>
+              <textarea
+                id="replyInput"
+                class="request-textarea"
+                rows="5"
+                placeholder="Paste the client's reply here...&#10;&#10;Example: We need 5 pages, budget is $1,500, launch by June 15, and yes we will provide all photos and text."
+              ></textarea>
+              <div id="replyError" class="error-banner" role="alert" hidden></div>
+              <div class="input-actions">
+                <button type="button" id="sampleReplyBtn" class="btn btn-ghost btn-sm">Try Sample Reply</button>
+                <button type="button" id="analyzeReplyBtn" class="btn btn-primary btn-sm">Analyse Reply</button>
+              </div>
+            </div>
+            <div id="replyResults" class="reply-results"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/rules.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/interpretations.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/brief.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
