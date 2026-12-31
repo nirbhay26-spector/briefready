@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,303 +7,209 @@
   <meta name="description" content="Convert vague client project requests into clear, structured, and editable project briefs locally in your browser." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Animated Aurora Mesh Backdrop -->
-  <div class="aurora-backdrop" aria-hidden="true">
-    <div class="aurora-orb orb-violet"></div>
-    <div class="aurora-orb orb-magenta"></div>
-    <div class="aurora-orb orb-cyan"></div>
-    <div class="aurora-mesh-grid"></div>
-  </div>
+  <!-- Subtle Swiss Hairline Top Header -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#workspace" class="brand-lockup" aria-label="BriefReady Home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-name">BriefReady</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-tagline">See the gap before you build it</span>
+      </a>
+      <div class="header-actions">
+        <span class="header-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Local-only analysis
+        </span>
+        <button type="button" id="theme-toggle" class="btn btn-outline btn-sm" aria-label="Toggle color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <!-- Compact Interactive 3D Hero Section -->
-  <section class="hero-stage" id="hero-stage" aria-label="BriefReady introduction">
+  <!-- Compact Interactive Hero Band -->
+  <section class="hero-band" aria-label="BriefReady interactive overview">
     <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="hero-brand-row">
-          <div class="brand-mark brand-mark-lg" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-              <path d="M2 17l10 5 10-5"/>
-              <path d="M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <span class="hero-brand-name">BriefReady</span>
-        </div>
-
-        <h1 class="hero-title">
-          See the <span class="aurora-text-glow">gap</span> before you build it.
-        </h1>
-        <p class="hero-subtitle">
-          Turn vague client messages into quote-backed requirements, side-by-side Two-Builders interpretations, prioritised questions, and an editable project brief — processed locally in your browser.
+      <div class="hero-left">
+        <h1 class="hero-title">Turn vague client messages into clear project briefs.</h1>
+        <p class="hero-lead">
+          Paste any email or chat message to separate confirmed facts from assumptions, compare alternative developer interpretations, and generate ready-to-send client questions.
         </p>
-
-        <div class="hero-actions">
-          <button type="button" id="hero-launch-btn" class="btn btn-aurora btn-lg">
-            <span>Launch Workspace</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="hero-cta-row">
+          <button type="button" id="hero-launch-btn" class="btn btn-primary btn-lg">
+            Start Analysing
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"/>
               <path d="m12 5 7 7-7 7"/>
             </svg>
           </button>
-          <button type="button" id="hero-example-btn" class="btn btn-glass btn-lg">
-            Try Live Example
-          </button>
-          <button type="button" id="hero-spline-btn" class="btn btn-ghost-aurora btn-sm" title="Embed an optional Spline 3D scene URL">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-              <line x1="12" y1="22.08" x2="12" y2="12"/>
-            </svg>
-            <span>3D Scene</span>
-          </button>
+          <button type="button" id="hero-example-btn" class="btn btn-outline btn-lg">Load Example Brief</button>
         </div>
-
-        <div class="hero-trust-row">
-          <span class="trust-pill">
-            <span class="trust-dot dot-green" aria-hidden="true"></span>
-            No quote, no Confirmed
-          </span>
-          <span class="trust-pill">
-            <span class="trust-dot dot-cyan" aria-hidden="true"></span>
-            Local in-browser analysis
-          </span>
-          <span class="trust-pill">
-            <span class="trust-dot dot-magenta" aria-hidden="true"></span>
-            Zero API keys required
-          </span>
+        <div class="hero-shortcut-hint">
+          Press <kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd> to analyse · <kbd>1–6</kbd> to switch views
         </div>
       </div>
 
-      <!-- Interactive 3D Layered Prism Sculpture -->
-      <div class="hero-visual" id="hero-visual" aria-label="Interactive 3D illustration showing a vague request splitting into Confirmed, Unclear, and Missing layers">
-        <div class="prism-scene" id="prism-scene">
-          <!-- Optional Custom Spline Embed Slot (hidden until user supplies URL) -->
-          <div class="spline-embed-slot hidden" id="spline-embed-slot"></div>
-
-          <!-- Default Pure CSS 3D + SVG Animated Sculpture -->
-          <div class="prism-rig" id="prism-rig">
-            <!-- Rotating orbital rings (pseudo-3D motion) -->
-            <svg class="orbital-svg" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.75"/>
-                  <stop offset="50%" stop-color="#5D34D0" stop-opacity="0.25"/>
-                  <stop offset="100%" stop-color="#FF006E" stop-opacity="0.8"/>
-                </linearGradient>
-                <linearGradient id="ringGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#FF006E" stop-opacity="0.65"/>
-                  <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.2"/>
-                </linearGradient>
-              </defs>
-              <ellipse cx="210" cy="210" rx="178" ry="68" stroke="url(#ringGrad1)" stroke-width="1.5" class="orbit-ring orbit-1"/>
-              <ellipse cx="210" cy="210" rx="154" ry="58" stroke="url(#ringGrad2)" stroke-width="1.2" stroke-dasharray="6 8" class="orbit-ring orbit-2"/>
-              <circle cx="210" cy="210" r="126" stroke="#00F0FF" stroke-opacity="0.16" stroke-width="1" class="orbit-pulse"/>
-            </svg>
-
-            <!-- 3D Floating Stack: Vague Source -> 3 Classified Layers -->
-            <div class="prism-layer layer-source">
-              <div class="layer-label">Client Request</div>
-              <div class="layer-text">"Build a modern website quickly. Maybe add a blog."</div>
-            </div>
-
-            <div class="prism-layer layer-confirmed">
-              <div class="layer-badge badge-green">
-                <span class="dot dot-green"></span> Confirmed
-              </div>
-              <div class="layer-text">Exact quote required</div>
-            </div>
-
-            <div class="prism-layer layer-unclear">
-              <div class="layer-badge badge-amber">
-                <span class="dot dot-amber"></span> Unclear
-              </div>
-              <div class="layer-text">"modern" · "quickly" · "maybe blog"</div>
-            </div>
-
-            <div class="prism-layer layer-missing">
-              <div class="layer-badge badge-red">
-                <span class="dot dot-red"></span> Missing
-              </div>
-              <div class="layer-text">Budget · Page count · Deadline</div>
-            </div>
-          </div>
+      <!-- Interactive Live Phrase Tester -->
+      <div class="hero-sandbox tilt-subtle" aria-label="Interactive phrase classification preview">
+        <div class="sandbox-header">
+          <span class="sandbox-title">Try a phrase</span>
+          <span class="sandbox-hint">Click to see how BriefReady classifies it</span>
         </div>
-        <p class="visual-caption">Move pointer to tilt 3D layers</p>
+        <div class="sandbox-chips" id="sandbox-chips">
+          <button type="button" class="sandbox-chip active" data-phrase="modern">“Build a modern website quickly.”</button>
+          <button type="button" class="sandbox-chip" data-phrase="negation">“E-commerce, but no online payments.”</button>
+          <button type="button" class="sandbox-chip" data-phrase="uncertain">“Maybe add a blog if budget allows.”</button>
+          <button type="button" class="sandbox-chip" data-phrase="clear">“5-page portfolio within 10 days.”</button>
+        </div>
+        <div class="sandbox-output" id="sandbox-output" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <!-- Main Application Shell -->
+  <!-- Main Workspace -->
   <div class="app-shell" id="workspace">
-    <!-- Mobile Header -->
-    <header class="mobile-header">
-      <button type="button" id="mobile-menu-btn" class="icon-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-      <div class="brand-inline">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">BriefReady</span>
-      </div>
-      <button type="button" id="theme-toggle-mobile" class="icon-btn" aria-label="Toggle color theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-        </svg>
-      </button>
-    </header>
-
-    <!-- Sidebar Navigation -->
+    <!-- Left Navigation Rail -->
     <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
-      <div class="sidebar-top">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-              <path d="M2 17l10 5 10-5"/>
-              <path d="M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">BriefReady</div>
-            <div class="brand-tagline">See the gap before you build it</div>
-          </div>
-        </div>
-
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Workflow</div>
         <nav class="nav-list" aria-label="Workspace views">
           <button type="button" class="nav-item active" data-view="new-analysis">
             <span class="nav-item-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14M5 12h14"/>
-              </svg>
+              <span class="nav-index">01</span>
               <span>New Analysis</span>
             </span>
           </button>
-
           <button type="button" class="nav-item" data-view="requirements">
             <span class="nav-item-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 11l3 3L22 4"/>
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-              </svg>
+              <span class="nav-index">02</span>
               <span>Requirements</span>
             </span>
             <span class="nav-badge" id="nav-badge-reqs">0</span>
           </button>
-
           <button type="button" class="nav-item" data-view="two-builders">
             <span class="nav-item-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="7" height="16" rx="2"/>
-                <rect x="14" y="4" width="7" height="16" rx="2"/>
-              </svg>
+              <span class="nav-index">03</span>
               <span>Two-Builders View</span>
             </span>
             <span class="nav-badge" id="nav-badge-builders">0</span>
           </button>
-
           <button type="button" class="nav-item" data-view="project-brief">
             <span class="nav-item-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="8" y1="13" x2="16" y2="13"/>
-                <line x1="8" y1="17" x2="14" y2="17"/>
-              </svg>
+              <span class="nav-index">04</span>
               <span>Project Brief</span>
             </span>
           </button>
-
           <button type="button" class="nav-item" data-view="client-questions">
             <span class="nav-item-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
+              <span class="nav-index">05</span>
               <span>Client Questions</span>
             </span>
             <span class="nav-badge" id="nav-badge-questions">0</span>
           </button>
-
           <button type="button" class="nav-item" data-view="client-reply">
             <span class="nav-item-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 17 4 12 9 7"/>
-                <path d="M20 18v-2a4 4 0 0 0-4-4H4"/>
-              </svg>
+              <span class="nav-index">06</span>
               <span>Client Reply</span>
             </span>
           </button>
         </nav>
       </div>
 
-      <div class="sidebar-footer">
-        <button type="button" id="theme-toggle" class="btn btn-glass btn-sm btn-full">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/>
+      <!-- Interactive Scope Clarity Score Card -->
+      <div class="clarity-card" aria-label="Scope Clarity Score">
+        <div class="clarity-top">
+          <span class="clarity-label">Scope Clarity</span>
+          <span class="clarity-score" id="clarity-score-value">—</span>
+        </div>
+        <div class="clarity-ring-wrap">
+          <svg class="clarity-ring" viewBox="0 0 88 88" aria-hidden="true">
+            <circle cx="44" cy="44" r="36" class="ring-track"/>
+            <circle cx="44" cy="44" r="36" class="ring-fill" id="clarity-ring-fill" stroke-dasharray="226.19" stroke-dashoffset="226.19"/>
           </svg>
-          <span id="theme-label">Light Mode</span>
-        </button>
+          <div class="clarity-ring-center">
+            <span class="clarity-status-text" id="clarity-status-text">Waiting</span>
+          </div>
+        </div>
+        <p class="clarity-note" id="clarity-note">Analyse a request to measure how ready it is for development.</p>
+      </div>
+
+      <div class="sidebar-footer">
         <p class="privacy-note">
-          Runs locally in your browser. Client messages are never transmitted externally. Rule-based analysis assists human review.
+          Processed entirely in your browser. Nothing leaves your device.
         </p>
+        <button type="button" id="theme-toggle-mobile" class="btn btn-outline btn-xs btn-full mobile-only">Toggle Theme</button>
       </div>
     </aside>
 
-    <!-- Main Workspace Area -->
+    <!-- Main Content Column -->
     <main class="main-area">
-      <header class="topbar">
-        <div class="topbar-left">
+      <!-- View Header & Live Summary Counters -->
+      <div class="topbar">
+        <div>
           <h2 class="page-title" id="view-title">New Analysis</h2>
           <p class="page-subtitle" id="view-subtitle">Paste a client message to extract confirmed, unclear, and missing requirements.</p>
         </div>
-        <div class="summary-pills" aria-label="Requirement summary counts">
-          <div class="summary-pill pill-confirmed">
+        <div class="summary-counters" aria-label="Requirement counts">
+          <div class="counter-pill pill-confirmed">
             <span class="pill-dot" aria-hidden="true"></span>
-            <span class="pill-count" id="count-confirmed">0</span>
+            <span class="counter-num" id="count-confirmed">0</span>
             <span>Confirmed</span>
           </div>
-          <div class="summary-pill pill-unclear">
+          <div class="counter-pill pill-unclear">
             <span class="pill-dot" aria-hidden="true"></span>
-            <span class="pill-count" id="count-unclear">0</span>
+            <span class="counter-num" id="count-unclear">0</span>
             <span>Unclear</span>
           </div>
-          <div class="summary-pill pill-missing">
+          <div class="counter-pill pill-missing">
             <span class="pill-dot" aria-hidden="true"></span>
-            <span class="pill-count" id="count-missing">0</span>
+            <span class="counter-num" id="count-missing">0</span>
             <span>Missing</span>
           </div>
         </div>
-      </header>
+      </div>
 
-      <!-- Split Workspace Grid -->
+      <!-- Progress Breakdown Bar -->
+      <div class="progress-bar-wrap" aria-hidden="true">
+        <div class="progress-seg seg-confirmed" id="bar-confirmed" style="width:0%"></div>
+        <div class="progress-seg seg-unclear" id="bar-unclear" style="width:0%"></div>
+        <div class="progress-seg seg-missing" id="bar-missing" style="width:0%"></div>
+      </div>
+
+      <!-- Split Workspace -->
       <div class="workspace-grid">
-        <!-- Left Persistent Panel: Original Request & Source Quote Highlighter -->
-        <section class="panel glass-panel source-panel" aria-label="Original client request">
+        <!-- Left Persistent Source Panel -->
+        <section class="panel source-panel" aria-label="Original client request">
           <div class="panel-header">
             <div>
               <h3 class="panel-title">Original Client Request</h3>
-              <p class="panel-hint">Keep the raw message visible while reviewing findings.</p>
+              <p class="panel-hint">Kept visible alongside every analysis view.</p>
             </div>
             <div class="btn-group">
-              <button type="button" id="btn-try-example" class="btn btn-glass btn-sm">Try Example</button>
-              <button type="button" id="btn-clear" class="btn btn-ghost btn-sm">Clear</button>
+              <button type="button" id="btn-try-example" class="btn btn-outline btn-xs">Try Example</button>
+              <button type="button" id="btn-clear" class="btn btn-ghost btn-xs">Clear</button>
             </div>
           </div>
 
           <div class="control-row">
             <label for="example-select" class="sr-only">Choose an example request</label>
             <select id="example-select" class="select-input">
-              <option value="">Load example request…</option>
+              <option value="">Choose a sample request…</option>
             </select>
           </div>
 
@@ -312,16 +218,24 @@
             id="request-textarea"
             class="textarea-input source-textarea"
             rows="8"
-            placeholder="Paste a client's email, chat message, or project brief here…&#10;&#10;Example: Build a modern website for my clothing business quickly. Maybe add a blog if the budget allows."
+            placeholder="Paste a client's email, chat message, or project description here…&#10;&#10;Example: Build a modern website for my clothing business quickly. Maybe add a blog if the budget allows."
           ></textarea>
+
+          <div class="textarea-meta">
+            <span id="input-stats" class="meta-text">0 words · 0 characters</span>
+            <label class="toggle-inline" for="live-mode-toggle">
+              <input type="checkbox" id="live-mode-toggle" checked />
+              <span>Live analysis</span>
+            </label>
+          </div>
 
           <div id="input-error" class="error-banner hidden" role="alert"></div>
 
           <div class="action-row">
-            <button type="button" id="btn-analyse" class="btn btn-aurora">
-              <span>Analyse Request</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            <button type="button" id="btn-analyse" class="btn btn-primary">
+              Analyse Request
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
               </svg>
             </button>
           </div>
@@ -331,82 +245,87 @@
               <span class="inspector-title">Source Quote Inspector</span>
               <button type="button" id="btn-clear-highlight" class="btn btn-ghost btn-xs hidden">Clear highlight</button>
             </div>
-            <div id="source-viewer" class="source-viewer" tabindex="0" aria-label="Original text with highlighted supporting quote">
+            <div id="source-viewer" class="source-viewer" tabindex="0" aria-label="Original request with highlighted quote">
               <span class="empty-inline">Run an analysis to inspect exact supporting quotes here.</span>
             </div>
           </div>
         </section>
 
-        <!-- Right Dynamic View Panel -->
-        <section class="panel glass-panel active-panel" aria-live="polite">
+        <!-- Right Active View Panel -->
+        <section class="panel active-panel" aria-live="polite">
           <!-- View 1: New Analysis -->
           <div class="view-panel active" id="view-new-analysis">
             <div id="quick-overview-empty" class="empty-state">
-              <div class="empty-orb" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"/>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
-              </div>
-              <h3>Ready to uncover hidden scope gaps</h3>
-              <p>Paste a client message on the left and select <strong>Analyse Request</strong>, or click <strong>Try Example</strong> to test the full workflow immediately.</p>
-              <ul class="feature-list">
-                <li><strong>Confirmed, Unclear &amp; Missing</strong> classification with negation and uncertainty checks</li>
-                <li><strong>No quote, no Confirmed</strong> — click any finding to highlight its exact phrase</li>
-                <li><strong>Two-Builders View</strong> comparing realistic scope interpretations side by side</li>
-                <li><strong>Client Reply Analyser</strong> to detect conflicts and approve brief updates safely</li>
-              </ul>
+              <h3>Ready to review a client request</h3>
+              <p>Type or paste a message on the left to analyse automatically, or select <strong>Try Example</strong> to explore every step of the workflow.</p>
+              <ol class="step-list">
+                <li><strong>Classify</strong> requirements into Confirmed, Unclear, and Missing with exact quotes.</li>
+                <li><strong>Compare</strong> ambiguous scope inside the Two-Builders View.</li>
+                <li><strong>Clarify</strong> using prioritised questions and safe Client Reply updates.</li>
+                <li><strong>Export</strong> an editable project brief and deliverables checklist.</li>
+              </ol>
             </div>
 
-            <div id="quick-overview-ready" class="overview-ready hidden">
+            <div id="quick-overview-ready" class="hidden">
               <div class="panel-header">
-                <h3 class="panel-title">Analysis Ready</h3>
-                <p class="panel-hint">Jump to any workspace view to review and refine your brief.</p>
+                <div>
+                  <h3 class="panel-title">Next Steps</h3>
+                  <p class="panel-hint">Open any section below to inspect gaps and finalize the brief.</p>
+                </div>
               </div>
               <div class="jump-grid">
-                <button type="button" class="jump-card tilt-card" data-jump="requirements">
-                  <span class="jump-card-title">Requirements</span>
-                  <span class="jump-card-desc">Inspect Confirmed, Unclear, and Missing findings with source quotes.</span>
+                <button type="button" class="jump-card" data-jump="requirements">
+                  <span class="jump-num">02</span>
+                  <span class="jump-title">Requirements</span>
+                  <span class="jump-desc">Review confirmed, unclear, and missing items with clickable quotes.</span>
                 </button>
-                <button type="button" class="jump-card tilt-card" data-jump="two-builders">
-                  <span class="jump-card-title">Two-Builders View</span>
-                  <span class="jump-card-desc">Compare Builder A vs Builder B interpretations for ambiguous scope.</span>
+                <button type="button" class="jump-card" data-jump="two-builders">
+                  <span class="jump-num">03</span>
+                  <span class="jump-title">Two-Builders View</span>
+                  <span class="jump-desc">Compare two developer interpretations side by side.</span>
                 </button>
-                <button type="button" class="jump-card tilt-card" data-jump="project-brief">
-                  <span class="jump-card-title">Project Brief</span>
-                  <span class="jump-card-desc">Edit the 11-section brief and manage the deliverables checklist.</span>
+                <button type="button" class="jump-card" data-jump="project-brief">
+                  <span class="jump-num">04</span>
+                  <span class="jump-title">Project Brief</span>
+                  <span class="jump-desc">Edit sections, manage deliverables, and export as Markdown.</span>
                 </button>
-                <button type="button" class="jump-card tilt-card" data-jump="client-questions">
-                  <span class="jump-card-title">Client Questions</span>
-                  <span class="jump-card-desc">Copy prioritised clarification questions ready to send to the client.</span>
+                <button type="button" class="jump-card" data-jump="client-questions">
+                  <span class="jump-num">05</span>
+                  <span class="jump-title">Client Questions</span>
+                  <span class="jump-desc">Copy targeted questions sorted by scope impact.</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- View 2: Requirements Breakdown -->
+          <!-- View 2: Requirements -->
           <div class="view-panel" id="view-requirements">
             <div id="requirements-empty" class="empty-state">
               <h3>No analysis yet</h3>
-              <p>Analyse a client request on the left to classify requirements into Confirmed, Unclear, and Missing.</p>
+              <p>Paste a client request on the left to classify requirements.</p>
             </div>
             <div id="requirements-content" class="hidden">
-              <div class="req-group">
-                <h4 class="req-group-title title-confirmed">
-                  <span class="pill-dot"></span> Confirmed
-                </h4>
+              <div class="req-toolbar">
+                <div class="filter-group" role="group" aria-label="Filter requirements by status">
+                  <button type="button" class="filter-btn active" data-req-filter="all">All</button>
+                  <button type="button" class="filter-btn" data-req-filter="confirmed">Confirmed</button>
+                  <button type="button" class="filter-btn" data-req-filter="unclear">Unclear</button>
+                  <button type="button" class="filter-btn" data-req-filter="missing">Missing</button>
+                </div>
+                <label for="req-search-input" class="sr-only">Search requirements</label>
+                <input type="search" id="req-search-input" class="text-input search-input" placeholder="Search findings…" />
+              </div>
+
+              <div class="req-group" data-group-status="confirmed">
+                <h4 class="req-group-title title-confirmed"><span class="pill-dot"></span> Confirmed</h4>
                 <div id="list-confirmed" class="req-stack"></div>
               </div>
-              <div class="req-group">
-                <h4 class="req-group-title title-unclear">
-                  <span class="pill-dot"></span> Unclear
-                </h4>
+              <div class="req-group" data-group-status="unclear">
+                <h4 class="req-group-title title-unclear"><span class="pill-dot"></span> Unclear</h4>
                 <div id="list-unclear" class="req-stack"></div>
               </div>
-              <div class="req-group">
-                <h4 class="req-group-title title-missing">
-                  <span class="pill-dot"></span> Missing
-                </h4>
+              <div class="req-group" data-group-status="missing">
+                <h4 class="req-group-title title-missing"><span class="pill-dot"></span> Missing</h4>
                 <div id="list-missing" class="req-stack"></div>
               </div>
             </div>
@@ -416,28 +335,29 @@
           <div class="view-panel" id="view-two-builders">
             <div id="builders-empty" class="empty-state">
               <h3>No ambiguous scope comparisons</h3>
-              <p>Analyse a request with vague terms (for example, "Build a modern website for my clothing business.") to see Builder A vs Builder B interpretations.</p>
+              <p>Analyse a request with vague wording to compare Builder A vs. Builder B interpretations.</p>
             </div>
             <div id="builders-content" class="hidden">
               <div id="builders-list" class="req-stack"></div>
             </div>
           </div>
 
-          <!-- View 4: Editable Project Brief & Deliverables Checklist -->
+          <!-- View 4: Project Brief & Deliverables -->
           <div class="view-panel" id="view-project-brief">
             <div id="brief-empty" class="empty-state">
               <h3>No project brief generated</h3>
-              <p>Analyse a client request to generate a structured, editable brief and deliverables checklist.</p>
+              <p>Analyse a client request to generate an editable brief and deliverables checklist.</p>
             </div>
             <div id="brief-content" class="hidden">
               <div class="panel-header">
                 <div>
                   <h3 class="panel-title">Editable Project Brief</h3>
-                  <p class="panel-hint">Uses only confirmed facts and accepted decisions. Unresolved items stay "To be confirmed."</p>
+                  <p class="panel-hint">Uses only confirmed facts and accepted decisions. Unresolved items stay “To be confirmed.”</p>
                 </div>
                 <div class="btn-group">
-                  <button type="button" id="btn-reset-brief" class="btn btn-ghost btn-sm">Reset</button>
-                  <button type="button" id="btn-copy-brief" class="btn btn-aurora btn-sm">Copy Brief</button>
+                  <button type="button" id="btn-reset-brief" class="btn btn-ghost btn-xs">Reset</button>
+                  <button type="button" id="btn-download-brief" class="btn btn-outline btn-xs">Download .md</button>
+                  <button type="button" id="btn-copy-brief" class="btn btn-primary btn-xs">Copy Brief</button>
                 </div>
               </div>
               <div id="brief-sections" class="brief-sections"></div>
@@ -447,15 +367,15 @@
               <div class="panel-header">
                 <div>
                   <h3 class="panel-title">Deliverables Checklist</h3>
-                  <p class="panel-hint">Confirmed deliverables are separated from proposed or unresolved items.</p>
+                  <p class="panel-hint">Confirmed deliverables stay separated from proposed or unresolved items.</p>
                 </div>
-                <button type="button" id="btn-copy-checklist" class="btn btn-glass btn-sm">Copy Checklist</button>
+                <button type="button" id="btn-copy-checklist" class="btn btn-outline btn-xs">Copy Checklist</button>
               </div>
 
               <div class="add-row">
-                <label for="new-deliverable-input" class="sr-only">New deliverable</label>
+                <label for="new-deliverable-input" class="sr-only">Add deliverable</label>
                 <input type="text" id="new-deliverable-input" class="text-input" placeholder="Add a confirmed deliverable…" />
-                <button type="button" id="btn-add-deliverable" class="btn btn-glass btn-sm">Add</button>
+                <button type="button" id="btn-add-deliverable" class="btn btn-outline btn-sm">Add</button>
               </div>
 
               <ul id="checklist-confirmed" class="checklist"></ul>
@@ -467,19 +387,19 @@
             </div>
           </div>
 
-          <!-- View 5: Prioritised Client Questions -->
+          <!-- View 5: Client Questions -->
           <div class="view-panel" id="view-client-questions">
             <div id="questions-empty" class="empty-state">
               <h3>No questions generated</h3>
-              <p>Analyse a request to generate deduplicated, priority-ranked questions for your client.</p>
+              <p>Analyse a request to generate prioritised clarification questions.</p>
             </div>
             <div id="questions-content" class="hidden">
               <div class="panel-header">
                 <div>
                   <h3 class="panel-title">Clarification Questions</h3>
-                  <p class="panel-hint">Copy individually or copy all to paste into your email or chat reply.</p>
+                  <p class="panel-hint">Ranked by impact on scope, effort, and timeline.</p>
                 </div>
-                <button type="button" id="btn-copy-all-questions" class="btn btn-aurora btn-sm">Copy All Questions</button>
+                <button type="button" id="btn-copy-all-questions" class="btn btn-primary btn-xs">Copy All Questions</button>
               </div>
               <div id="questions-list" class="req-stack"></div>
             </div>
@@ -489,13 +409,13 @@
           <div class="view-panel" id="view-client-reply">
             <div id="reply-no-base" class="empty-state">
               <h3>Analyse an initial request first</h3>
-              <p>Once you have a baseline analysis, paste your client's follow-up reply here to compare new confirmations, resolved ambiguities, and conflicts.</p>
+              <p>Once you have a baseline analysis, paste the client’s follow-up reply here to review updates and conflicts safely.</p>
             </div>
             <div id="reply-workspace" class="hidden">
               <div class="control-row">
                 <label for="sample-reply-select" class="sr-only">Load sample client reply</label>
                 <select id="sample-reply-select" class="select-input">
-                  <option value="">Load sample reply…</option>
+                  <option value="">Load a sample reply…</option>
                 </select>
               </div>
               <label for="reply-textarea" class="sr-only">Client follow-up reply</label>
@@ -503,11 +423,11 @@
                 id="reply-textarea"
                 class="textarea-input"
                 rows="5"
-                placeholder="Paste the client's reply here…"
+                placeholder="Paste the client’s follow-up reply here…"
               ></textarea>
               <div id="reply-error" class="error-banner hidden" role="alert"></div>
               <div class="action-row">
-                <button type="button" id="btn-analyse-reply" class="btn btn-aurora btn-sm">Analyse Reply</button>
+                <button type="button" id="btn-analyse-reply" class="btn btn-primary btn-sm">Analyse Reply</button>
                 <button type="button" id="btn-clear-reply" class="btn btn-ghost btn-sm">Clear</button>
               </div>
 
@@ -538,49 +458,10 @@
           </div>
         </section>
       </div>
-
-      <!-- Design Mockups Reference Strip -->
-      <section class="mockups-strip" aria-label="Interface design mockups">
-        <div class="panel-header">
-          <div>
-            <h3 class="panel-title">Interface Mockups</h3>
-            <p class="panel-hint">Visual concepts guiding the Aurora Maximalism rebuild and Two-Builders comparison view.</p>
-          </div>
-        </div>
-        <div class="mockups-grid" id="mockups-grid">
-          <figure class="mockup-card tilt-card">
-            <img src="assets/mockups/hero-mockup.jpg" alt="BriefReady hero and split-pane dashboard mockup" loading="lazy" />
-            <figcaption>Hero 3D prism and split-pane workspace concept</figcaption>
-          </figure>
-          <figure class="mockup-card tilt-card">
-            <img src="assets/mockups/two-builders-mockup.jpg" alt="BriefReady Two-Builders View comparison cards mockup" loading="lazy" />
-            <figcaption>Two-Builders View side-by-side comparison concept</figcaption>
-          </figure>
-        </div>
-      </section>
     </main>
   </div>
 
-  <!-- Optional Spline 3D Scene Embed Modal -->
-  <div id="spline-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="spline-modal-title">
-    <div class="modal-card glass-panel">
-      <div class="panel-header">
-        <h3 id="spline-modal-title" class="panel-title">Optional Spline 3D Scene</h3>
-        <button type="button" id="spline-modal-close" class="btn btn-ghost btn-xs">Close</button>
-      </div>
-      <p class="panel-hint">
-        Paste a public Spline viewer URL (for example, <code>https://my.spline.design/...</code>) to replace the built-in CSS 3D prism with your own interactive 3D scene. Leave blank to keep the built-in 3D prism.
-      </p>
-      <label for="spline-url-input" class="sr-only">Spline viewer URL</label>
-      <input type="url" id="spline-url-input" class="text-input" placeholder="https://my.spline.design/your-scene/" />
-      <div class="action-row" style="margin-top: 12px;">
-        <button type="button" id="spline-apply-btn" class="btn btn-aurora btn-sm">Load Scene</button>
-        <button type="button" id="spline-reset-btn" class="btn btn-ghost btn-sm">Use Built-in 3D Prism</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="js/rules.js"></script>
