@@ -529,8 +529,14 @@ select:focus-visible {
 .viewport-canvas-wrap {
   position: relative;
   flex: 1;
-  min-height: 360px;
+  min-height: 410px;
   cursor: grab;
+}
+.viewport-canvas-wrap > div {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 .viewport-canvas-wrap:active {
   cursor: grabbing;

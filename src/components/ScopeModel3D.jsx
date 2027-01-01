@@ -347,6 +347,7 @@ export function ScopeModel3D({ counts, activeTier, pulseKey }) {
           <Canvas
             shadows
             dpr={[1, 2]}
+            style={{ width: '100%', height: '100%', display: 'block' }}
             camera={{ position: [4.9, 3.0, 5.4], fov: 42 }}
             gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
           >
