@@ -3,7 +3,8 @@
  * Generates non-duplicate, high-signal clarification questions from Unclear & Missing items.
  */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
+  // Bundlers define `module` in the browser too, so rule out a browser first.
+  if (typeof window === 'undefined' && typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
     root.BriefReady = root.BriefReady || {};

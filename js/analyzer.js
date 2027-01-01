@@ -4,7 +4,8 @@
  * Enforces: "No quote, no Confirmed."
  */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
+  // Bundlers define `module` in the browser too, so rule out a browser first.
+  if (typeof window === 'undefined' && typeof module === 'object' && module.exports) {
     const rules = require('./rules.js');
     module.exports = factory(rules);
   } else {
